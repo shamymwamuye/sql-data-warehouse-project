@@ -1,3 +1,5 @@
+# README
+
 # 🏗️ Data Warehouse and Analytics Project
 
 This portfolio project demonstrates an end-to-end **data warehousing + analytics** workflow: starting from raw CSV extracts (ERP + CRM), building a **SQL Server** data warehouse using the **Medallion Architecture (Bronze/Silver/Gold)**, and finishing with a **Power BI** dashboard on the analytics-ready Gold layer.
@@ -10,9 +12,13 @@ This portfolio project demonstrates an end-to-end **data warehousing + analytics
 
 ## Dashboard Preview
 
-![Sales Performance Dashboard](powerbi/screenshots/sales_performance_dashboard.png)
+Sales Performance Dashboard
 
-Through 2013, sales total **$29.3M** across **26.8K orders** from **18K customers**. Bikes account for **96.6%** of revenue, and monthly sales grew steadily to about **$1.9M** by December 2013. More details are in the [Power BI Dashboard](#power-bi-dashboard) section.
+![Sales Performance Dashboard](https://app.notion.compowerbi/screenshots/sales_performance_dashboard.png)
+
+Sales Performance Dashboard
+
+Through 2013, sales total **$29.3M** across **26.8K orders** from **18K customers**. Bikes account for **96.6%** of revenue, and monthly sales grew steadily to about **$1.9M** by December 2013. More details are in the [Power BI Dashboard](about:blank#power-bi-dashboard) section.
 
 ---
 
@@ -21,36 +27,40 @@ Through 2013, sales total **$29.3M** across **26.8K orders** from **18K customer
 1. 🧰 Run `scripts/init_database.sql` *(creates/initializes `DataWarehouse` and the three schemas)*
 2. 🥉 Run `scripts/bronze/ddl_bronze.sql` *(creates the bronze tables)*
 3. 🥉 Update the CSV file paths in `scripts/bronze/load_bronze.sql`, run it *(creates the load procedure)*, then execute:
-   ```sql
-   EXEC bronze.load_bronze;
-   ```
+    
+    ```sql
+    EXEC bronze.load_bronze;
+    ```
+    
 4. 🥈 Run `scripts/silver/ddl_silver.sql` *(creates the silver tables)*
 5. 🥈 Run `scripts/silver/load_silver.sql` *(creates the load procedure)*, then execute:
-   ```sql
-   EXEC silver.load_silver;
-   ```
+    
+    ```sql
+    EXEC silver.load_silver;
+    ```
+    
 6. 🥇 Run `scripts/gold/ddl_gold.sql` *(creates the gold views)*
 7. ✅ *(Optional)* Run tests:
-   - 🥈 `tests/quality_checks_silver.sql`
-   - 🥇 `tests/quality_checks_gold.sql`
+    - 🥈 `tests/quality_checks_silver.sql`
+    - 🥇 `tests/quality_checks_gold.sql`
 8. 📊 *(Optional)* Open `powerbi/Sales_Performance_Dashboard.pbix`, point it at your SQL Server instance, and refresh.
 
 ---
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Data Architecture](#data-architecture)
-- [Repository Structure](#repository-structure)
-- [Data Sources](#data-sources)
-- [How to Run](#how-to-run)
-- [Schemas and Layers](#schemas-and-layers)
-- [Data Quality Checks and Decisions](#data-quality-checks-and-decisions)
-- [Documentation](#documentation)
-- [Power BI Dashboard](#power-bi-dashboard)
-- [Known Limitations](#known-limitations)
-- [License](#license)
-- [Author](#author)
+- [Overview](about:blank#overview)
+- [Data Architecture](about:blank#data-architecture)
+- [Repository Structure](about:blank#repository-structure)
+- [Data Sources](about:blank#data-sources)
+- [How to Run](about:blank#how-to-run)
+- [Schemas and Layers](about:blank#schemas-and-layers)
+- [Data Quality Checks and Decisions](about:blank#data-quality-checks-and-decisions)
+- [Documentation](about:blank#documentation)
+- [Power BI Dashboard](about:blank#power-bi-dashboard)
+- [Known Limitations](about:blank#known-limitations)
+- [License](about:blank#license)
+- [Author](about:blank#author)
 
 ---
 
@@ -78,18 +88,16 @@ Skills demonstrated:
 The warehouse follows the **Medallion Architecture**:
 
 - 🥉 **Bronze Layer (Raw)**
-  - Stores source data as-is
-  - Data is ingested from CSV files into SQL Server with `BULK INSERT`
-
+    - Stores source data as-is
+    - Data is ingested from CSV files into SQL Server with `BULK INSERT`
 - 🥈 **Silver Layer (Cleaned / Conformed)**
-  - Cleanses data and resolves quality issues
-  - Standardizes formats and aligns keys between the CRM and ERP sources
-  - Prepares integrated data for analytics modeling
-
+    - Cleanses data and resolves quality issues
+    - Standardizes formats and aligns keys between the CRM and ERP sources
+    - Prepares integrated data for analytics modeling
 - 🥇 **Gold Layer (Business / Analytics)**
-  - Houses business-ready, curated views: `gold.dim_customers`, `gold.dim_products`, `gold.fact_sales`
-  - Modeled into a **Star Schema** for reporting
-  - Optimized for analytical queries
+    - Houses business-ready, curated views: `gold.dim_customers`, `gold.dim_products`, `gold.fact_sales`
+    - Modeled into a **Star Schema** for reporting
+    - Optimized for analytical queries
 
 📌 Architecture diagrams are available under `docs/`.
 
@@ -99,17 +107,17 @@ The warehouse follows the **Medallion Architecture**:
 
 ```
 sql-data-warehouse-project/
-├── datasets/
+├── 01_datasets/
 │   ├── source_crm/
 │   └── source_erp/
-├── docs/
-│   ├── data_architecture.png
-│   ├── data_flow.png
-│   ├── data_integration.png
-│   ├── data_model.png
-│   ├── data_catalog.md
-│   └── naming_conventions.md
-├── scripts/
+├── 02_docs/
+│   ├── 01_data_architecture.png
+│   ├── 02_data_flow.png
+│   ├── 03_data_integration.png
+│   ├── 04_data_model.png
+│   ├── 05_data_catalog.md
+│   └── 06_naming_conventions.md
+├── 03_scripts/
 │   ├── bronze/
 │   │   ├── ddl_bronze.sql
 │   │   └── load_bronze.sql
@@ -119,13 +127,13 @@ sql-data-warehouse-project/
 │   ├── gold/
 │   │   └── ddl_gold.sql
 │   └── init_database.sql
-├── tests/
+├── 04_tests/
 │   ├── quality_checks_silver.sql
 │   └── quality_checks_gold.sql
-├── powerbi/
-│   ├── screenshots/
+├── 05_powerbi/
+│   ├── 01_screenshots/
 │   │   └── sales_performance_dashboard.png
-│   ├── Sales_Performance_Dashboard.pbix
+│   ├── 02_Sales_Performance_Dashboard.pbix
 │   └── README.md
 └── LICENSE
 ```
@@ -137,11 +145,13 @@ sql-data-warehouse-project/
 This project integrates data from two source systems provided as CSV files:
 
 ### 🤝 CRM (`datasets/source_crm/`)
+
 - `cust_info.csv`: customer information
 - `prd_info.csv`: product information, including price history
 - `sales_details.csv`: sales transactions (order lines)
 
 ### 🏢 ERP (`datasets/source_erp/`)
+
 - `CUST_AZ12.csv`: customer birthdate and gender
 - `LOC_A101.csv`: customer country
 - `PX_CAT_G1V2.csv`: product category, subcategory, and maintenance flag
@@ -153,37 +163,36 @@ Bronze row counts after loading: customers 18,493 · products 397 · sales lines
 ## How to Run
 
 ### Prerequisites
+
 - 🖥️ SQL Server instance (local or remote)
 - 🧰 **SQL Server Management Studio (SSMS)**
-- 📂 Local access to the repo's `datasets/` folder (needed for CSV loads)
+- 📂 Local access to the repo’s `datasets/` folder (needed for CSV loads)
 - 📊 *(Optional)* **Power BI Desktop** (Windows) to open the dashboard
 
 ### Steps
 
 1. 📦 **Clone the repository**
-
-   ```bash
-   git clone https://github.com/shamymwamuye/sql-data-warehouse-project.git
-   cd sql-data-warehouse-project
-   ```
-
+    
+    ```bash
+    git clone https://github.com/shamymwamuye/sql-data-warehouse-project.git
+    cd sql-data-warehouse-project
+    ```
+    
 2. 🗄️ **Initialize the database**
-   - Open SSMS and connect to your SQL Server instance
-   - 🧰 Run `scripts/init_database.sql`
-   - ✅ This initializes the database `DataWarehouse` with the `bronze`, `silver`, and `gold` schemas
-
+    - Open SSMS and connect to your SQL Server instance
+    - 🧰 Run `scripts/init_database.sql`
+    - ✅ This initializes the database `DataWarehouse` with the `bronze`, `silver`, and `gold` schemas
 3. 🥉 **Build and load Bronze (raw layer)**
-   - 🏗️ Run `scripts/bronze/ddl_bronze.sql`
-   - 📥 Run `scripts/bronze/load_bronze.sql`, then `EXEC bronze.load_bronze;`
-
+    - 🏗️ Run `scripts/bronze/ddl_bronze.sql`
+    - 📥 Run `scripts/bronze/load_bronze.sql`, then `EXEC bronze.load_bronze;`
 4. 🥈 **Build and load Silver (cleaned layer)**
-   - 🏗️ Run `scripts/silver/ddl_silver.sql`
-   - 🔁 Run `scripts/silver/load_silver.sql`, then `EXEC silver.load_silver;`
-
+    - 🏗️ Run `scripts/silver/ddl_silver.sql`
+    - 🔁 Run `scripts/silver/load_silver.sql`, then `EXEC silver.load_silver;`
 5. 🥇 **Build Gold (analytics layer / star schema)**
-   - ⭐ Run `scripts/gold/ddl_gold.sql`
+    - ⭐ Run `scripts/gold/ddl_gold.sql`
 
-> 📝 `BULK INSERT` needs a literal file path. Update the paths in `scripts/bronze/load_bronze.sql` to match your machine's absolute path to the repo's `datasets/` folder, and make sure the SQL Server service account can read that folder.
+> 📝 `BULK INSERT` needs a literal file path. Update the paths in `scripts/bronze/load_bronze.sql` to match your machine’s absolute path to the repo’s `datasets/` folder, and make sure the SQL Server service account can read that folder.
+> 
 
 ---
 
@@ -192,16 +201,14 @@ Bronze row counts after loading: customers 18,493 · products 397 · sales lines
 This warehouse uses separate schemas to keep each layer clean and discoverable:
 
 - 🥉 `bronze.*`
-  - Raw ingestion tables (as received from the source files)
-  - Minimal/no transformation
-
+    - Raw ingestion tables (as received from the source files)
+    - Minimal/no transformation
 - 🥈 `silver.*`
-  - Cleaned, standardized, and conformed tables
-  - Integrated view of ERP and CRM data
-
+    - Cleaned, standardized, and conformed tables
+    - Integrated view of ERP and CRM data
 - 🥇 `gold.*`
-  - Analytics-ready dimensional model, exposed as views
-  - `dim_customers`, `dim_products`, and `fact_sales` for BI/reporting use cases
+    - Analytics-ready dimensional model, exposed as views
+    - `dim_customers`, `dim_products`, and `fact_sales` for BI/reporting use cases
 
 ### Gold data model
 
@@ -233,16 +240,19 @@ Run these in SSMS after each layer load to validate cleanliness, consistency, an
 ### Cleaning decisions in Silver
 
 **CRM**
+
 - **Customers:** removed rows with no customer id, kept only the latest record per customer, trimmed names, and expanded coded values (`M`/`F` to Male/Female, `M`/`S` to Married/Single, missing values to `n/a`).
-- **Products:** split the combined product key into a category id and a product key, replaced missing costs with 0, expanded product line codes, and rebuilt each end date as the day before the next version's start date.
+- **Products:** split the combined product key into a category id and a product key, replaced missing costs with 0, expanded product line codes, and rebuilt each end date as the day before the next version’s start date.
 - **Sales:** converted `yyyymmdd` numbers to real dates, set invalid order dates to NULL rather than guessing, recalculated sales as quantity × price where sales was missing, non-positive, or inconsistent, and derived price from sales ÷ quantity where price was missing or invalid.
 
 **ERP**
+
 - Aligned customer keys with the CRM (removed the `NAS` prefix and the dash).
 - Set birthdates in the future to NULL.
 - Standardized gender values and country names, and replaced blanks with `n/a`.
 
 ### Modeling decisions in Gold
+
 - Gender uses the CRM value first and falls back to the ERP value only when the CRM has none.
 - The product dimension keeps only the current version of each product, so price history lives in Silver but not in Gold.
 
