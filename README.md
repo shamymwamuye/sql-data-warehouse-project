@@ -12,7 +12,7 @@ This portfolio project demonstrates an end-to-end **data warehousing + analytics
 
 Sales Performance Dashboard
 
-![Sales Performance Dashboard](https://app.notion.compowerbi/screenshots/sales_performance_dashboard.png)
+![Sales Performance Dashboard](powerbi/screenshots/sales_performance_dashboard.png)
 
 Sales Performance Dashboard
 
