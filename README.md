@@ -1,5 +1,3 @@
-# README
-
 # 🏗️ Data Warehouse and Analytics Project
 
 This portfolio project demonstrates an end-to-end **data warehousing + analytics** workflow: starting from raw CSV extracts (ERP + CRM), building a **SQL Server** data warehouse using the **Medallion Architecture (Bronze/Silver/Gold)**, and finishing with a **Power BI** dashboard on the analytics-ready Gold layer.
