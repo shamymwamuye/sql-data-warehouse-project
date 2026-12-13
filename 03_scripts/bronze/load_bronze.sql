@@ -16,6 +16,8 @@ Usage Example:
 EXEC bronze.load_bronze;
 ===========================================================================================
 */
+USE DataWarehouse;
+GO
 
 CREATE OR ALTER PROCEDURE bronze.load_bronze AS
 BEGIN
@@ -37,7 +39,7 @@ BEGIN
 
 		PRINT '>> Inserting Data Into Table: bronze.crm_cust_info';
 		BULK INSERT bronze.crm_cust_info
-		FROM 'C:\Users\USER\Desktop\MyProjects\SQL\SQL-Projects\Data_Warehouse_Project\datasets\source_crm\cust_info.csv'
+		FROM 'source_crm\cust_info.csv'
 		WITH (
 			FIRSTROW = 2,
 			FIELDTERMINATOR = ',',
@@ -55,7 +57,7 @@ BEGIN
 
 		PRINT '>> Inserting Data Into Table: bronze.crm_prd_info';
 		BULK INSERT bronze.crm_prd_info
-		FROM 'C:\Users\USER\Desktop\MyProjects\SQL\SQL-Projects\Data_Warehouse_Project\datasets\source_crm\prd_info.csv'
+		FROM 'source_crm\prd_info.csv'
 		WITH (
 			FIRSTROW = 2,
 			FIELDTERMINATOR = ',',
@@ -73,7 +75,7 @@ BEGIN
 
 		PRINT '>> Inserting Data Into Table: bronze.crm_sales_details';
 		BULK INSERT bronze.crm_sales_details
-		FROM 'C:\Users\USER\Desktop\MyProjects\SQL\SQL-Projects\Data_Warehouse_Project\datasets\source_crm\sales_details.csv'
+		FROM 'source_crm\sales_details.csv'
 		WITH (
 			FIRSTROW = 2,
 			FIELDTERMINATOR = ',',
@@ -96,7 +98,7 @@ BEGIN
 
 		PRINT '>> Inserting Data Into Table: bronze.erp_cust_az12';
 		BULK INSERT bronze.erp_cust_az12
-		FROM 'C:\Users\USER\Desktop\MyProjects\SQL\SQL-Projects\Data_Warehouse_Project\datasets\source_erp\CUST_AZ12.csv'
+		FROM 'source_erp\CUST_AZ12.csv'
 		WITH (
 			FIRSTROW = 2,
 			FIELDTERMINATOR = ',',
@@ -114,7 +116,7 @@ BEGIN
 
 		PRINT '>> Inserting Data Into Table: bronze.erp_loc_a101';
 		BULK INSERT bronze.erp_loc_a101
-		FROM 'C:\Users\USER\Desktop\MyProjects\SQL\SQL-Projects\Data_Warehouse_Project\datasets\source_erp\LOC_A101.csv'
+		FROM 'source_erp\LOC_A101.csv'
 		WITH (
 			FIRSTROW = 2,
 			FIELDTERMINATOR = ',',
@@ -132,7 +134,7 @@ BEGIN
 
 		PRINT '>> Inserting Data Into Table: bronze.erp_px_cat_giv2';
 		BULK INSERT bronze.erp_px_cat_giv2
-		FROM 'C:\Users\USER\Desktop\MyProjects\SQL\SQL-Projects\Data_Warehouse_Project\datasets\source_erp\PX_CAT_G1V2.csv'
+		FROM 'source_erp\PX_CAT_G1V2.csv'
 		WITH (
 			FIRSTROW = 2,
 			FIELDTERMINATOR = ',',
@@ -157,5 +159,7 @@ BEGIN
         PRINT 'Error Number: ' + CAST(ERROR_NUMBER() AS NVARCHAR);
         PRINT 'Error State: ' + CAST(ERROR_STATE() AS NVARCHAR);
 		PRINT '=========================================================';
+
+		THROW;
 	END CATCH
 END
