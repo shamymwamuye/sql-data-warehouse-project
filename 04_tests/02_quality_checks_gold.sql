@@ -24,7 +24,7 @@ SELECT
   COUNT(*) As duplicate_count
 FROM gold.dim_customers
 GROUP BY customer_key
-HAVING COUNT(*) > 1
+HAVING COUNT(*) > 1;
 
 -- ======================================================================================
 -- Checking 'gold.dim_products'
@@ -36,7 +36,7 @@ SELECT
   COUNT(*) AS duplicate_count
 FROM gold.dim_products
 GROUP BY product_key
-HAVING COUNT(*) > 1
+HAVING COUNT(*) > 1;
 
 -- ======================================================================================
 -- Checking 'gold.fact_sales'
@@ -49,4 +49,4 @@ LEFT JOIN gold.dim_customers AS c
 	ON f.customer_key = c.customer_key
 LEFT JOIN gold.dim_products AS p
 	ON f.product_key = p.product_key
-WHERE p.product_key IS NULL OR c.customer_key IS NULL
+WHERE p.product_key IS NULL OR c.customer_key IS NULL;
