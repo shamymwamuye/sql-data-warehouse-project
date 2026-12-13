@@ -20,6 +20,9 @@ Conventions:
 ==================================================================================================
 */
 
+USE DataWarehouse;
+GO
+
 -- Drop and recreate the customer master information table (silver.crm_cust_info)
 -- Purpose: Customer master information sourced from CRM.
 DROP TABLE IF EXISTS silver.crm_cust_info;
