@@ -12,7 +12,7 @@ This portfolio project demonstrates an end-to-end **data warehousing + analytics
 
 Sales Performance Dashboard
 
-![Sales Performance Dashboard](powerbi/screenshots/sales_performance_dashboard.png)
+![Sales Performance Dashboard](05_powerbi/01_screenshots/sales_performance_dashboard.png)
 
 Sales Performance Dashboard
 
@@ -39,9 +39,9 @@ Through 2013, sales total **$29.3M** across **26.8K orders** from **18K customer
     
 6. 🥇 Run `03_scripts/gold/ddl_gold.sql` *(creates the gold views)*
 7. ✅ *(Optional)* Run tests:
-    - 🥈 `04_tests/quality_checks_silver.sql`
-    - 🥇 `04_tests/quality_checks_gold.sql`
-8. 📊 *(Optional)* Open `05_powerbi/Sales_Performance_Dashboard.pbix`, point it at your SQL Server instance, and refresh.
+    - 🥈 `04_tests/01_quality_checks_silver.sql`
+    - 🥇 `04_tests/02_quality_checks_gold.sql`
+8. 📊 *(Optional)* Open `05_powerbi/02_Sales_Performance_Dashboard.pbix`, point it at your SQL Server instance, and refresh.
 
 ---
 
@@ -126,8 +126,8 @@ sql-data-warehouse-project/
 │   │   └── ddl_gold.sql
 │   └── init_database.sql
 ├── 04_tests/
-│   ├── quality_checks_silver.sql
-│   └── quality_checks_gold.sql
+│   ├── 01_quality_checks_silver.sql
+│   └── 02_quality_checks_gold.sql
 ├── 05_powerbi/
 │   ├── 01_screenshots/
 │   │   └── sales_performance_dashboard.png
@@ -222,7 +222,7 @@ dim_products ───┘
 - **`gold.dim_products`**: one row per product (current version only), combining CRM data with ERP categories.
 - **`gold.fact_sales`**: one row per order line, linked to both dimensions through surrogate keys.
 
-Column descriptions are in [`02_docs/data_catalog.md`](docs/data_catalog.md).
+Column descriptions are in [`02_docs/data_catalog.md`](02_docs/05_data_catalog.md).
 
 ---
 
@@ -230,8 +230,8 @@ Column descriptions are in [`02_docs/data_catalog.md`](docs/data_catalog.md).
 
 🧪 Quality checks are included as SQL scripts:
 
-- 🥈 Silver checks: `04_tests/quality_checks_silver.sql`
-- 🥇 Gold checks: `04_tests/quality_checks_gold.sql`
+- 🥈 Silver checks: `04_tests/01_quality_checks_silver.sql`
+- 🥇 Gold checks: `04_tests/02_quality_checks_gold.sql`
 
 Run these in SSMS after each layer load to validate cleanliness, consistency, and model integrity.
 
@@ -260,12 +260,12 @@ Run these in SSMS after each layer load to validate cleanliness, consistency, an
 
 All project documentation and diagrams are located in `02_docs/`, including:
 
-- `data_architecture.png`: architecture overview
-- `data_flow.png`: pipeline flow
-- `data_integration.png`: source integration
-- `data_model.png`: dimensional model / star schema
-- `data_catalog.md`: column descriptions for the Gold views
-- `naming_conventions.md`: naming rules used in the warehouse
+- `01_data_architecture.png`: architecture overview
+- `02_data_flow.png`: pipeline flow
+- `03_data_integration.png`: source integration
+- `04_data_model.png`: dimensional model / star schema
+- `05_data_catalog.md`: column descriptions for the Gold views
+- `06_naming_conventions.md`: naming rules used in the warehouse
 
 ---
 
@@ -315,7 +315,7 @@ The three Gold views are loaded as a star schema: `dim_customers` and `dim_produ
 
 ### Project Files
 
-[View the Power BI Dashboard file](05_powerbi/Sales_Performance_Dashboard.pbix)
+[View the Power BI Dashboard file](05_powerbi/02_Sales_Performance_Dashboard.pbix)
 
 ---
 
