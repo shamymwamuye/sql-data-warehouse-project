@@ -142,13 +142,13 @@ sql-data-warehouse-project/
 
 This project integrates data from two source systems provided as CSV files:
 
-### 🤝 CRM (`datasets/source_crm/`)
+### 🤝 CRM (`01_datasets/source_crm/`)
 
 - `cust_info.csv`: customer information
 - `prd_info.csv`: product information, including price history
 - `sales_details.csv`: sales transactions (order lines)
 
-### 🏢 ERP (`datasets/source_erp/`)
+### 🏢 ERP (`01_datasets/source_erp/`)
 
 - `CUST_AZ12.csv`: customer birthdate and gender
 - `LOC_A101.csv`: customer country
