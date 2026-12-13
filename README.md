@@ -22,26 +22,26 @@ Through 2013, sales total **$29.3M** across **26.8K orders** from **18K customer
 
 ## Quickstart (Run Order in SSMS)
 
-1. 🧰 Run `scripts/init_database.sql` *(creates/initializes `DataWarehouse` and the three schemas)*
-2. 🥉 Run `scripts/bronze/ddl_bronze.sql` *(creates the bronze tables)*
-3. 🥉 Update the CSV file paths in `scripts/bronze/load_bronze.sql`, run it *(creates the load procedure)*, then execute:
+1. 🧰 Run `03_scripts/init_database.sql` *(creates/initializes `DataWarehouse` and the three schemas)*
+2. 🥉 Run `03_scripts/bronze/ddl_bronze.sql` *(creates the bronze tables)*
+3. 🥉 Update the CSV file paths in `03_scripts/bronze/load_bronze.sql`, run it *(creates the load procedure)*, then execute:
     
     ```sql
     EXEC bronze.load_bronze;
     ```
     
-4. 🥈 Run `scripts/silver/ddl_silver.sql` *(creates the silver tables)*
-5. 🥈 Run `scripts/silver/load_silver.sql` *(creates the load procedure)*, then execute:
+4. 🥈 Run `03_scripts/silver/ddl_silver.sql` *(creates the silver tables)*
+5. 🥈 Run `03_scripts/silver/load_silver.sql` *(creates the load procedure)*, then execute:
     
     ```sql
     EXEC silver.load_silver;
     ```
     
-6. 🥇 Run `scripts/gold/ddl_gold.sql` *(creates the gold views)*
+6. 🥇 Run `03_scripts/gold/ddl_gold.sql` *(creates the gold views)*
 7. ✅ *(Optional)* Run tests:
-    - 🥈 `tests/quality_checks_silver.sql`
-    - 🥇 `tests/quality_checks_gold.sql`
-8. 📊 *(Optional)* Open `powerbi/Sales_Performance_Dashboard.pbix`, point it at your SQL Server instance, and refresh.
+    - 🥈 `04_tests/quality_checks_silver.sql`
+    - 🥇 `04_tests/quality_checks_gold.sql`
+8. 📊 *(Optional)* Open `05_powerbi/Sales_Performance_Dashboard.pbix`, point it at your SQL Server instance, and refresh.
 
 ---
 
@@ -97,7 +97,7 @@ The warehouse follows the **Medallion Architecture**:
     - Modeled into a **Star Schema** for reporting
     - Optimized for analytical queries
 
-📌 Architecture diagrams are available under `docs/`.
+📌 Architecture diagrams are available under `02_docs/`.
 
 ---
 
@@ -164,7 +164,7 @@ Bronze row counts after loading: customers 18,493 · products 397 · sales lines
 
 - 🖥️ SQL Server instance (local or remote)
 - 🧰 **SQL Server Management Studio (SSMS)**
-- 📂 Local access to the repo’s `datasets/` folder (needed for CSV loads)
+- 📂 Local access to the repo’s `01_datasets/` folder (needed for CSV loads)
 - 📊 *(Optional)* **Power BI Desktop** (Windows) to open the dashboard
 
 ### Steps
@@ -178,18 +178,18 @@ Bronze row counts after loading: customers 18,493 · products 397 · sales lines
     
 2. 🗄️ **Initialize the database**
     - Open SSMS and connect to your SQL Server instance
-    - 🧰 Run `scripts/init_database.sql`
+    - 🧰 Run `03_scripts/init_database.sql`
     - ✅ This initializes the database `DataWarehouse` with the `bronze`, `silver`, and `gold` schemas
 3. 🥉 **Build and load Bronze (raw layer)**
-    - 🏗️ Run `scripts/bronze/ddl_bronze.sql`
-    - 📥 Run `scripts/bronze/load_bronze.sql`, then `EXEC bronze.load_bronze;`
+    - 🏗️ Run `03_scripts/bronze/ddl_bronze.sql`
+    - 📥 Run `03_scripts/bronze/load_bronze.sql`, then `EXEC bronze.load_bronze;`
 4. 🥈 **Build and load Silver (cleaned layer)**
-    - 🏗️ Run `scripts/silver/ddl_silver.sql`
-    - 🔁 Run `scripts/silver/load_silver.sql`, then `EXEC silver.load_silver;`
+    - 🏗️ Run `03_scripts/silver/ddl_silver.sql`
+    - 🔁 Run `03_scripts/silver/load_silver.sql`, then `EXEC silver.load_silver;`
 5. 🥇 **Build Gold (analytics layer / star schema)**
-    - ⭐ Run `scripts/gold/ddl_gold.sql`
+    - ⭐ Run `03_scripts/gold/ddl_gold.sql`
 
-> 📝 `BULK INSERT` needs a literal file path. Update the paths in `scripts/bronze/load_bronze.sql` to match your machine’s absolute path to the repo’s `datasets/` folder, and make sure the SQL Server service account can read that folder.
+> 📝 `BULK INSERT` needs a literal file path. Update the paths in `03_scripts/bronze/load_bronze.sql` to match your machine’s absolute path to the repo’s `01_datasets/` folder, and make sure the SQL Server service account can read that folder.
 > 
 
 ---
@@ -222,7 +222,7 @@ dim_products ───┘
 - **`gold.dim_products`**: one row per product (current version only), combining CRM data with ERP categories.
 - **`gold.fact_sales`**: one row per order line, linked to both dimensions through surrogate keys.
 
-Column descriptions are in [`docs/data_catalog.md`](docs/data_catalog.md).
+Column descriptions are in [`02_docs/data_catalog.md`](docs/data_catalog.md).
 
 ---
 
@@ -230,8 +230,8 @@ Column descriptions are in [`docs/data_catalog.md`](docs/data_catalog.md).
 
 🧪 Quality checks are included as SQL scripts:
 
-- 🥈 Silver checks: `tests/quality_checks_silver.sql`
-- 🥇 Gold checks: `tests/quality_checks_gold.sql`
+- 🥈 Silver checks: `04_tests/quality_checks_silver.sql`
+- 🥇 Gold checks: `04_tests/quality_checks_gold.sql`
 
 Run these in SSMS after each layer load to validate cleanliness, consistency, and model integrity.
 
@@ -258,7 +258,7 @@ Run these in SSMS after each layer load to validate cleanliness, consistency, an
 
 ## Documentation
 
-All project documentation and diagrams are located in `docs/`, including:
+All project documentation and diagrams are located in `02_docs/`, including:
 
 - `data_architecture.png`: architecture overview
 - `data_flow.png`: pipeline flow
@@ -315,7 +315,7 @@ The three Gold views are loaded as a star schema: `dim_customers` and `dim_produ
 
 ### Project Files
 
-[View the Power BI Dashboard file](powerbi/Sales_Performance_Dashboard.pbix)
+[View the Power BI Dashboard file](05_powerbi/Sales_Performance_Dashboard.pbix)
 
 ---
 
